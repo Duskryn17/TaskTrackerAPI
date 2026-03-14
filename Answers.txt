@@ -1,0 +1,10 @@
+Answers to Theoretical Questions (Block 3)
+
+Which integration pattern should I choose for the NotificationService and why?
+
+I'm choosing an asynchronous communication pattern through a message broker (e.g., RabbitMQ).
+
+Reasoning:
+1. Performance: Sending an email can take 2-5 seconds. An asynchronous call allows the API to immediately return a 204 No Content response, without keeping the user waiting.
+2. Reliability: If the mail service is temporarily unavailable, the message will remain in the broker queue and will be processed automatically later.
+3. Decoupling: The task microservice knows nothing about the notification logic; it only generates an event.
